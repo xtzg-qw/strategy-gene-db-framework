@@ -1,0 +1,14 @@
+{
+  "ts": "<时间戳>",
+  "actor": "示例写者",
+  "对象类型": "因子",
+  "factor": "example_trend_gate_5m",
+  "section": "logic_verify",
+  "action": "整节替换",
+  "reason": "示例：校验完成",
+  "old": "待做",
+  "new": "通过",
+  "result": "成功",
+  "detail": "",
+  "schema_version": "v2"
+}

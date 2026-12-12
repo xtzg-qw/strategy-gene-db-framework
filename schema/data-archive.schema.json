@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "数据档案",
+  "type": "object",
+  "required": ["数据名", "种类", "格式", "日期未解析行数", "口径说明", "指纹方式", "使用者", "变更记录", "登记时间", "更新时间"],
+  "properties": {
+    "数据名": {"type": "string", "minLength": 1},
+    "种类": {"enum": ["文件", "数据库接口"]},
+    "路径": {"type": ["string", "null"]},
+    "格式": {"type": "string"},
+    "文件指纹": {"type": ["string", "null"]},
+    "大小": {"type": ["integer", "null"]},
+    "修改时间": {"type": ["string", "null"]},
+    "行数": {"type": ["integer", "null"]},
+    "起始日": {"type": ["string", "null"]},
+    "截止日": {"type": ["string", "null"]},
+    "日期未解析行数": {"type": "integer"},
+    "口径说明": {"type": "string"},
+    "口径出处": {"type": "string"},
+    "生成脚本": {"type": "string"},
+    "指纹方式": {"type": "string"},
+    "定位方式": {"type": "string"},
+    "同名文件": {"type": "array", "items": {"type": "string"}},
+    "使用者": {
+      "type": "object",
+      "required": ["因子", "策略"],
+      "properties": {
+        "因子": {"type": "array", "items": {"type": "string"}},
+        "策略": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "变更记录": {"type": "array"},
+    "登记时间": {"type": "string"},
+    "更新时间": {"type": "string"},
+    "工具判定": {
+      "type": "object",
+      "required": ["条件齐全", "标签", "判定时间"],
+      "properties": {
+        "条件齐全": {"type": "boolean"},
+        "标签": {"type": "array", "items": {"type": "string"}},
+        "判定时间": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

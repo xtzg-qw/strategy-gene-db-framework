@@ -1,0 +1,8 @@
+{
+  "factors": {
+    "example_factor": ["sweep"]
+  },
+  "strategies": {
+    "example_strategy": ["execution"]
+  }
+}

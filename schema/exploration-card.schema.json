@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "探索卡",
+  "type": "object",
+  "required": ["探索号", "假设", "依据", "适用条件", "冻结状态", "冻结后才填"],
+  "properties": {
+    "探索号": {"type": "string"},
+    "短名": {"type": "string"},
+    "创建时间": {"type": "string"},
+    "更新时间": {"type": "string"},
+    "写者": {"type": "string"},
+    "假设": {"type": "string", "minLength": 1},
+    "执行频率": {"type": "string"},
+    "依据": {
+      "type": "object",
+      "required": ["有数据支撑的", "仅猜想的"],
+      "properties": {
+        "有数据支撑的": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["事实", "证据"],
+            "properties": {
+              "事实": {"type": "string"},
+              "证据": {"type": "string"}
+            },
+            "additionalProperties": true
+          }
+        },
+        "仅猜想的": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "适用条件": {
+      "type": "object",
+      "required": ["品种对", "周期", "窗口", "底盘", "成本口径", "参数范围", "数据代次"],
+      "additionalProperties": {"type": "string"}
+    },
+    "未验证项": {"type": "array", "items": {"type": "string"}},
+    "离线记录": {"type": "array"},
+    "运行号": {"type": "array", "items": {"type": "string"}},
+    "关联": {"type": "object"},
+    "冻结状态": {"enum": ["未冻结", "已冻结", "已放弃"]},
+    "冻结后才填": {
+      "type": "object",
+      "required": ["因果句", "证伪条件", "冻结判据", "留出区间"],
+      "properties": {
+        "因果句": {"type": ["string", "null"]},
+        "证伪条件": {"type": ["string", "null"]},
+        "冻结判据": {"type": ["string", "null"]},
+        "留出区间": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "待拍板": {"type": "string"},
+    "下一步": {"type": "string"},
+    "工具判定": {"type": "object"},
+    "人读摘要": {"type": "string"}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,10 @@
+{
+  "信号::示例信号": {
+    "kind": "信号",
+    "factors": ["example_trend_gate_5m"]
+  },
+  "策略::示例策略": {
+    "kind": "策略",
+    "factors": ["example_trend_gate_5m"]
+  }
+}

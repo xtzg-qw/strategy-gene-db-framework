@@ -1,0 +1,190 @@
+{
+  "factor_name": "example_trend_gate_5m",
+  "family": "示例趋势门族",
+  "params_default": {
+    "window": 20,
+    "threshold": 0.01
+  },
+  "has_defaults": true,
+  "doc_first_line": "趋势超过阈值时输出方向，否则空仓",
+  "code_lines": [10, 25],
+  "code_md5": "0123456789ab",
+  "白话名称": "示例趋势门",
+  "谱系": {
+    "母票": null,
+    "来源": "人工构建"
+  },
+  "冻结状态": "已冻结",
+  "现役于": ["示例策略"],
+  "data_source": {
+    "class": "仅框架输入帧",
+    "db_reads": [],
+    "file_reads": [],
+    "web_pulls": [],
+    "paths": [],
+    "correction_needed": "无需更正"
+  },
+  "logic_confirm": {
+    "status": "通过",
+    "findings": ["实现与定义一致"],
+    "fixes": [],
+    "search_queries": ["示例：趋势门定义"],
+    "report": "logic_confirm/示例报告.md",
+    "confirmed_at": "<时间戳>"
+  },
+  "logic_verify": {
+    "status": "通过",
+    "tag": "default",
+    "window": "<起始日>~<截止日>",
+    "params": "注册冻结默认参数",
+    "engine": {
+      "累积净值": 1.1,
+      "年化收益": 0.08,
+      "最大回撤": -0.12,
+      "卡玛": 0.67,
+      "夏普比率": 0.9,
+      "盈利次数": 40,
+      "亏损次数": 35,
+      "胜率": 0.53,
+      "移仓次数": 5,
+      "保证金强平次数": 0
+    },
+    "elapsed_s": 12.3,
+    "trade_check": {
+      "核对交易日数": 100,
+      "方向不一致日数": 0,
+      "不一致清单_前10": [],
+      "强平行数": 0,
+      "非移仓成交行数": 80
+    },
+    "conclusion": "逐笔方向一致",
+    "run_dir": "<运行目录>",
+    "verified_at": "<时间戳>",
+    "run_id": "R-EXAMPLE-001"
+  },
+  "sweep": {
+    "status": "完成（更优参数已过尖峰+扰动）",
+    "factor": "example_trend_gate_5m",
+    "best_params": {
+      "window": 20,
+      "threshold": 0.012
+    },
+    "best_readings": {
+      "卡玛": 0.7,
+      "年化收益": 0.09,
+      "最大回撤": -0.1,
+      "笔数": 78
+    },
+    "default_readings": {
+      "卡玛": 0.5,
+      "年化收益": 0.06,
+      "最大回撤": -0.14,
+      "笔数": 75
+    },
+    "improves_default": true,
+    "spike_test": {
+      "axes": ["window", "threshold"],
+      "neighbors": [
+        {
+          "axis": "window",
+          "mult": 0.9,
+          "calmar": 0.6,
+          "trades": 75
+        },
+        {
+          "axis": "window",
+          "mult": 1.1,
+          "calmar": 0.62,
+          "trades": 76
+        },
+        {
+          "axis": "threshold",
+          "mult": 0.9,
+          "calmar": 0.58,
+          "trades": 74
+        },
+        {
+          "axis": "threshold",
+          "mult": 1.1,
+          "calmar": 0.61,
+          "trades": 77
+        }
+      ],
+      "孤立尖峰": false
+    },
+    "perturbation_test": {
+      "samples": [
+        {
+          "mult": 0.9,
+          "calmar": 0.55,
+          "trades": 78,
+          "loss": false
+        },
+        {
+          "mult": 1.1,
+          "calmar": 0.57,
+          "trades": 79,
+          "loss": false
+        },
+        {
+          "mult": 0.8,
+          "calmar": 0.52,
+          "trades": 80,
+          "loss": false
+        },
+        {
+          "mult": 1.2,
+          "calmar": 0.54,
+          "trades": 81,
+          "loss": false
+        }
+      ],
+      "非亏损比例": "4/4"
+    },
+    "n_engine_runs": 10,
+    "swept_at": "<时间戳>",
+    "run_records": ["R-EXAMPLE-002"]
+  },
+  "prior_board_reading": {
+    "来源": "示例历史榜单",
+    "fid": "示例编号",
+    "类别": "趋势",
+    "卡玛": 0.4,
+    "年化": 0.05,
+    "回撤": -0.15,
+    "夏普": 0.6,
+    "笔数": 70,
+    "IS卡玛": 0.45,
+    "OOS卡玛": 0.35,
+    "采纳状态": "未冻结",
+    "旧参数": "window=20",
+    "机制简述": "趋势门示例"
+  },
+  "mechanism_note": {
+    "维度": "趋势",
+    "机制简述": "趋势超过阈值时输出方向",
+    "来源": "人工整理"
+  },
+  "signal_spec": {
+    "输入序列": "五分钟收盘价",
+    "中间量推导": [
+      "计算二十根窗口收益",
+      "与阈值比较"
+    ],
+    "输出信号": "1 做多，-1 做空，0 空仓",
+    "预期目标": "捕捉趋势延续，作为方向组件",
+    "draft": false,
+    "drafted_at": null,
+    "draft_note": null
+  },
+  "执行频率": {
+    "执行频率": "5m",
+    "信号频率": "5m",
+    "决策时点": "每根五分钟bar收盘",
+    "成交时点": "下一根五分钟bar开盘",
+    "bar口径": "日盘四十八根，标签为结束时刻",
+    "日频对照": "按日聚合的同一趋势门",
+    "窗口换算": "日频窗口乘以四十八"
+  },
+  "schema_version": "v2"
+}

@@ -1,0 +1,6 @@
+{
+  "example_trend_gate_5m": {
+    "signals": ["示例信号"],
+    "strategies": ["示例策略"]
+  }
+}

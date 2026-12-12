@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "策略档",
+  "type": "object",
+  "required": ["factor_files", "strategy_logic", "stop_mechanism", "execution"],
+  "properties": {
+    "strategy_name": {"type": "string", "minLength": 1},
+    "summary": {"type": "string"},
+    "updated_at": {"type": "string"},
+    "strategy_dirs": {"type": "array", "items": {"type": "string"}},
+    "signal_modules": {"type": "array", "items": {"type": "string"}},
+    "factor_files": {
+      "type": "object",
+      "required": ["唯一因子集合"],
+      "properties": {
+        "status": {"type": "string"},
+        "说明": {"type": "string"},
+        "状态件": {"type": "array", "items": {"type": "string"}},
+        "唯一因子集合": {"type": "array", "items": {"type": "string"}},
+        "引用因子": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["因子文件", "版本指纹"],
+            "properties": {
+              "因子文件": {"type": "string"},
+              "版本指纹": {"type": "string"}
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "strategy_logic": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"type": "string"},
+        "执行层差异": {"type": "string"},
+        "组合逻辑": {"type": "string"},
+        "开平仓时间窗口": {"type": "string"},
+        "触发逻辑": {"type": "string"},
+        "逐笔归因": {"type": ["string", "array"]}
+      },
+      "additionalProperties": true
+    },
+    "stop_mechanism": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"type": "string"},
+        "现役四层栈": {"type": "array"},
+        "引擎锚点": {"type": "object"},
+        "稳健性结论": {"type": "string"},
+        "挂起与待拍板": {"type": "array"}
+      },
+      "additionalProperties": true
+    },
+    "execution": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"type": "string"},
+        "config": {"type": "object"}
+      },
+      "additionalProperties": true
+    },
+    "performance": {
+      "type": "object",
+      "properties": {
+        "status": {"type": "string"},
+        "运行号": {"type": "array", "items": {"type": "string"}},
+        "读数": {"type": "object"}
+      },
+      "additionalProperties": true
+    },
+    "factor_change_reconciliation": {"type": "object"},
+    "已否决机制": {"type": "array"},
+    "策略版本": {"type": "object"},
+    "底盘指纹": {
+      "type": "object",
+      "required": ["底盘指纹"],
+      "properties": {
+        "底盘指纹": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "输入文件": {"type": "array", "items": {"type": "string"}},
+    "执行频率": {
+      "type": "object",
+      "required": ["执行频率"],
+      "properties": {
+        "执行频率": {"const": "5m"},
+        "信号频率": {"type": "string"},
+        "成交时点": {"type": "string"},
+        "盘中开平": {"type": "string"},
+        "日频组件": {"type": "array", "items": {"type": "string"}},
+        "对照臂": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "schema_version": {"type": "string"}
+  },
+  "additionalProperties": true
+}

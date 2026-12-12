@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "教训账",
+  "type": "object",
+  "required": ["教训号", "版本", "登记时间", "写者", "对象", "问题", "主张", "否决层级", "检验层级", "否决类别", "适用条件", "已验证范围", "未验证范围", "证据", "复活条件", "状态"],
+  "properties": {
+    "教训号": {"type": "string"},
+    "版本": {"type": "integer"},
+    "取代版本": {"type": ["integer", "null"]},
+    "登记时间": {"type": "string"},
+    "写者": {"type": "string"},
+    "对象": {
+      "type": "object",
+      "required": ["类型", "名称"],
+      "properties": {
+        "类型": {"type": "string"},
+        "名称": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "问题": {"type": "string"},
+    "主张": {"type": "string"},
+    "主张来源": {"type": "string"},
+    "否决层级": {"type": "string"},
+    "检验层级": {"type": "string"},
+    "否决类别": {"type": "string"},
+    "适用条件": {
+      "type": "object",
+      "required": ["品种对", "周期", "窗口", "底盘", "成本口径", "参数范围", "数据代次"],
+      "additionalProperties": {"type": "string"}
+    },
+    "已验证范围": {"type": "string"},
+    "未验证范围": {"type": "string"},
+    "证据": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["角色", "出处"],
+        "properties": {
+          "角色": {"type": "string"},
+          "出处": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "判定规则": {"type": "array", "items": {"type": "string"}},
+    "工具判定": {"type": "object"},
+    "人定结论": {"type": "string"},
+    "复活条件": {
+      "type": "object",
+      "required": ["内容"],
+      "properties": {
+        "内容": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "状态": {"type": "string"},
+    "人读摘要": {"type": "string"},
+    "原文": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true
+}

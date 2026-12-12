@@ -1,0 +1,20 @@
+{
+  "library_md5": "0123456789ab",
+  "library_path": "<因子库路径>",
+  "factor_count": 1,
+  "family_dist": {
+    "示例趋势门族": 1
+  },
+  "factors": {
+    "example_trend_gate_5m": {
+      "family": "示例趋势门族",
+      "params_default": {
+        "window": 20,
+        "threshold": 0.01
+      },
+      "code_md5": "0123456789ab",
+      "logic_md5": "abcdef123456",
+      "data_class": "仅框架输入帧"
+    }
+  }
+}

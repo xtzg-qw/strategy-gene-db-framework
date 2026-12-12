@@ -1,0 +1,81 @@
+{
+  "_生成": "python tools/refresh_index.py",
+  "library_md5": "0123456789ab",
+  "total_factors": 1,
+  "total_strategies": 1,
+  "rows": [
+    {
+      "kind": "因子",
+      "name": "example_trend_gate_5m",
+      "family": "示例趋势门族",
+      "频率": "5m",
+      "白话名称": "示例趋势门",
+      "白话名称来源": "人工填写",
+      "机制维度": "趋势",
+      "维度来源": "人工填写",
+      "冻结状态": "已冻结",
+      "doc": "趋势超过阈值时输出方向",
+      "data_class": "仅框架输入帧",
+      "correction_needed": "无需更正",
+      "logic_confirm_status": "通过",
+      "logic_verify_status": "通过",
+      "sweep_status": "完成",
+      "verify_calmar": 0.67,
+      "verify_annual": 0.08,
+      "verify_drawdown": -0.12,
+      "verify_trades": 75,
+      "verify_run": "R-EXAMPLE-001",
+      "default_calmar": 0.5,
+      "best_params": {
+        "window": 20,
+        "threshold": 0.012
+      },
+      "best_calmar": 0.7,
+      "best_annual": 0.09,
+      "best_drawdown": -0.1,
+      "n_engine_runs": 10,
+      "运行次数": 11,
+      "教训数": 1,
+      "代码已变": false,
+      "consumers": {
+        "signals": 1,
+        "strategies": 1
+      }
+    },
+    {
+      "kind": "策略",
+      "name": "example_trend_strategy_5m",
+      "family": "示例策略组",
+      "频率": "5m",
+      "白话名称": "示例趋势门策略",
+      "白话名称来源": "人工填写",
+      "机制维度": "趋势",
+      "维度来源": "人工填写",
+      "冻结状态": "已冻结",
+      "doc": "示例趋势门策略",
+      "data_class": "仅框架输入帧",
+      "correction_needed": "无需更正",
+      "logic_confirm_status": "通过",
+      "logic_verify_status": "通过",
+      "sweep_status": "完成",
+      "verify_calmar": 0.67,
+      "verify_annual": 0.08,
+      "verify_drawdown": -0.12,
+      "verify_trades": 75,
+      "verify_run": "R-EXAMPLE-003",
+      "default_calmar": null,
+      "best_params": {},
+      "best_calmar": null,
+      "best_annual": null,
+      "best_drawdown": null,
+      "n_engine_runs": 0,
+      "运行次数": 1,
+      "教训数": 0,
+      "代码已变": false,
+      "consumers": {
+        "signals": 0,
+        "strategies": 1
+      }
+    }
+  ]
+}

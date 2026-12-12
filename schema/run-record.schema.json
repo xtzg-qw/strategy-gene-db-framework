@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "运行流水",
+  "type": "object",
+  "required": ["运行号", "时间", "写者", "对象类型", "对象", "用途", "参数", "窗口", "代码指纹", "逻辑指纹", "底盘指纹", "数据代次", "读数", "净值指纹", "来源"],
+  "properties": {
+    "运行号": {"type": "string"},
+    "时间": {"type": "string"},
+    "写者": {"type": "string"},
+    "对象类型": {"type": "string"},
+    "对象": {"type": "string"},
+    "用途": {"type": "string"},
+    "标签": {"type": "string"},
+    "参数": {"type": ["object", "null"]},
+    "窗口": {"type": "string"},
+    "代码指纹": {"type": "string"},
+    "逻辑指纹": {"type": "string"},
+    "底盘指纹": {"type": "string"},
+    "数据代次": {
+      "type": "object",
+      "required": ["行情截至日", "日频帧指纹", "输入文件"],
+      "properties": {
+        "行情截至日": {"type": ["string", "null"]},
+        "日频帧指纹": {"type": ["string", "null"]},
+        "输入文件": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["文件", "指纹", "大小", "修改时间"],
+            "properties": {
+              "文件": {"type": "string"},
+              "指纹": {"type": "string"},
+              "大小": {"type": "integer"},
+              "修改时间": {"type": "string"}
+            },
+            "additionalProperties": true
+          }
+        }
+      },
+      "additionalProperties": true
+    },
+    "读数": {"type": ["object", "null"]},
+    "净值指纹": {"type": "string"},
+    "逐笔不一致日数": {"type": ["integer", "null"]},
+    "耗时秒": {"type": ["number", "null"]},
+    "产物位置": {"type": ["string", "null"]},
+    "假优秀": {"type": "boolean"},
+    "错误": {"type": ["string", "null"]},
+    "来源": {"type": "string"},
+    "回填信息": {"type": ["object", "null"]},
+    "回填键": {"type": ["string", "null"]},
+    "去重键": {"type": ["string", "null"]}
+  },
+  "additionalProperties": true
+}

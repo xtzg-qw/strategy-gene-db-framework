@@ -1,0 +1,44 @@
+{
+  "_说明": "这些文件由工具自动生成，不要手改",
+  "_维护": "新增派生文件时登记生成方式",
+  "文件": {
+    "index.json": {
+      "生成": "python tools/refresh_index.py",
+      "源头": [
+        "factors/*.json",
+        "strategies/*.json",
+        "账本/运行流水.jsonl",
+        "账本/教训账.jsonl"
+      ],
+      "备注": "默认有改动就自动提交"
+    },
+    "factors/_registry.json": {
+      "生成": "python tools/build_registry.py --apply",
+      "源头": "<因子库路径>",
+      "备注": "同时刷新因子档的注册表动态字段"
+    },
+    "factors/_consumers.json": {
+      "生成": "python tools/map_consumers.py",
+      "源头": [
+        "<信号目录>/*.py",
+        "<策略目录>/**/stg_config.*",
+        "<账户目录>/**"
+      ],
+      "备注": "因子引用关系"
+    },
+    "strategies/_map.json": {
+      "生成": "python tools/map_consumers.py",
+      "源头": [
+        "<信号目录>/*.py",
+        "<策略目录>/**/stg_config.*",
+        "<账户目录>/**"
+      ],
+      "备注": "信号、策略和账户的因子映射"
+    },
+    "factors/_code_drift.json": {
+      "生成": "python tools/code_drift.py scan",
+      "源头": "<当前因子库与登记指纹>",
+      "备注": "代码变化核对"
+    }
+  }
+}

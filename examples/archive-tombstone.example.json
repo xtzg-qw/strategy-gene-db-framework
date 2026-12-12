@@ -1,0 +1,9 @@
+{
+  "ts": "<时间戳>",
+  "kind": "factor",
+  "name": "example_archived_factor",
+  "reason": "示例：机制已否决",
+  "actor": "示例写者",
+  "执行频率": "日频",
+  "原路径": "<归档前路径>"
+}

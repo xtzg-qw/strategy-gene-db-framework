@@ -1,0 +1,36 @@
+{
+  "factor_name": "<因子名>",
+  "family": "<因子族>",
+  "params_default": {},
+  "has_defaults": false,
+  "doc_first_line": "<一句话机制说明>",
+  "code_md5": "",
+  "signal_spec": {
+    "输入序列": "<输入数据及口径>",
+    "中间量推导": ["<推导步骤>"],
+    "输出信号": "<各信号值的交易含义>",
+    "预期目标": "<预期目标与组合角色>",
+    "draft": true,
+    "drafted_at": null,
+    "draft_note": "创建时占位，待精写"
+  },
+  "data_source": {
+    "class": "待确认",
+    "db_reads": [],
+    "file_reads": [],
+    "web_pulls": [],
+    "paths": [],
+    "correction_needed": ""
+  },
+  "logic_confirm": {
+    "status": "待做"
+  },
+  "logic_verify": {
+    "status": "待做"
+  },
+  "sweep": {
+    "status": "待做",
+    "factor": "<因子名>"
+  },
+  "schema_version": "v2"
+}

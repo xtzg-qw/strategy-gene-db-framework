@@ -1,0 +1,22 @@
+{
+  "strategy_name": "<策略名>",
+  "summary": "<一句话策略说明>",
+  "updated_at": "<日期>",
+  "factor_files": {
+    "status": "待做",
+    "唯一因子集合": []
+  },
+  "strategy_logic": {
+    "status": "待做"
+  },
+  "stop_mechanism": {
+    "status": "待做"
+  },
+  "execution": {
+    "status": "待做"
+  },
+  "performance": {
+    "status": "待登记"
+  },
+  "schema_version": "v2"
+}

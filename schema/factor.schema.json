@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "因子档",
+  "type": "object",
+  "required": ["factor_name", "signal_spec", "data_source", "logic_confirm", "logic_verify", "sweep"],
+  "properties": {
+    "factor_name": {"type": "string", "minLength": 1},
+    "family": {"type": "string"},
+    "params_default": {"type": "object"},
+    "has_defaults": {"type": "boolean"},
+    "doc_first_line": {"type": "string"},
+    "code_lines": {"type": "array", "items": {"type": "integer"}},
+    "code_md5": {"type": "string"},
+    "白话名称": {"type": "string"},
+    "谱系": {"type": ["object", "string", "null"]},
+    "冻结状态": {"type": "string"},
+    "现役于": {"type": "array", "items": {"type": "string"}},
+    "signal_spec": {
+      "type": "object",
+      "required": ["输入序列", "中间量推导", "输出信号", "预期目标"],
+      "properties": {
+        "输入序列": {"type": "string"},
+        "中间量推导": {"type": "array", "items": {"type": "string"}},
+        "输出信号": {"type": "string"},
+        "预期目标": {"type": "string"},
+        "draft": {"type": "boolean"},
+        "drafted_at": {"type": ["string", "null"]},
+        "draft_note": {"type": ["string", "null"]}
+      },
+      "additionalProperties": true
+    },
+    "data_source": {
+      "type": "object",
+      "required": ["class"],
+      "properties": {
+        "class": {"type": "string"},
+        "db_reads": {"type": "array", "items": {"type": "string"}},
+        "file_reads": {"type": "array", "items": {"type": "string"}},
+        "web_pulls": {"type": "array", "items": {"type": "string"}},
+        "paths": {"type": "array", "items": {"type": "string"}},
+        "correction_needed": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "logic_confirm": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"type": "string"},
+        "findings": {"type": "array", "items": {"type": "string"}},
+        "fixes": {"type": "array", "items": {"type": "string"}},
+        "search_queries": {"type": "array", "items": {"type": "string"}},
+        "report": {"type": "string"},
+        "confirmed_at": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "logic_verify": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": {"type": "string"},
+        "tag": {"type": "string"},
+        "window": {"type": "string"},
+        "params": {"type": ["string", "object"]},
+        "engine": {"type": "object"},
+        "elapsed_s": {"type": "number"},
+        "trade_check": {"type": "object"},
+        "conclusion": {"type": "string"},
+        "run_dir": {"type": "string"},
+        "verified_at": {"type": "string"},
+        "run_id": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "sweep": {
+      "type": "object",
+      "required": ["status", "factor"],
+      "properties": {
+        "status": {"type": "string"},
+        "factor": {"type": "string"},
+        "best_params": {"type": "object"},
+        "best_readings": {"type": "object"},
+        "default_readings": {"type": "object"},
+        "improves_default": {"type": "boolean"},
+        "spike_test": {"type": "object"},
+        "perturbation_test": {"type": "object"},
+        "n_engine_runs": {"type": "integer"},
+        "swept_at": {"type": "string"},
+        "run_records": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": true
+    },
+    "prior_board_reading": {"type": "object"},
+    "mechanism_note": {"type": "object"},
+    "执行频率": {
+      "type": "object",
+      "required": ["执行频率"],
+      "properties": {
+        "执行频率": {"const": "5m"},
+        "信号频率": {"type": "string"},
+        "决策时点": {"type": "string"},
+        "成交时点": {"type": "string"},
+        "bar口径": {"type": "string"},
+        "日频对照": {"type": "string"},
+        "窗口换算": {"type": "string"}
+      },
+      "additionalProperties": true
+    },
+    "schema_version": {"type": "string"}
+  },
+  "additionalProperties": true
+}
